@@ -1,7 +1,8 @@
 """DeepSeek Search & Fetch backend for Hermes' web_search and web_extract tools."""
 
+from hermes_sdk import Plugin
 
-def register(ctx):
-    from .provider import DeepSeekWebSearchProvider
+from .provider import DeepSeekWebSearchProvider
 
-    ctx.register_web_search_provider(DeepSeekWebSearchProvider())
+plugin = Plugin()
+plugin.provider(DeepSeekWebSearchProvider)
