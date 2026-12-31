@@ -11,7 +11,7 @@
   Hermes DeepSeek Web plugs [DeepSeek Search & Fetch](https://api-docs.deepseek.com/guides/search) into the `web_search` and `web_extract` tools Hermes already has.
   Search returns ranked results with model-ready summaries. Fetch returns any page as Markdown.
 
-  <sub>POWERED BY <a href="https://github.com/NousResearch/hermes-agent">HERMES AGENT</a> &nbsp;·&nbsp; COMMUNITY PLUGIN &nbsp;·&nbsp; VERSION 0.1.0</sub>
+  <sub>POWERED BY <a href="https://github.com/NousResearch/hermes-agent">HERMES AGENT</a> &nbsp;·&nbsp; COMMUNITY PLUGIN &nbsp;·&nbsp; VERSION 0.1.1</sub>
 
   <br /><br />
 
@@ -23,7 +23,7 @@
 
 ## Powered by Hermes
 
-Hermes DeepSeek Web is a community-built web backend for [Hermes Agent](https://github.com/NousResearch/hermes-agent). It adds no tools of its own. It registers a provider named `deepseek` through Hermes's web provider API, so the agent keeps calling `web_search` and `web_extract` exactly as before, and Hermes routes those calls to DeepSeek when you choose it.
+Hermes DeepSeek Web is a community-built web backend for [Hermes Agent](https://github.com/NousResearch/hermes-agent). It adds no tools of its own. It registers a provider named `deepseek` with the Hermes Python SDK, so the agent keeps calling `web_search` and `web_extract` exactly as before, and Hermes routes those calls to DeepSeek when you choose it.
 
 It works in the CLI, Hermes Desktop, the messaging gateway, cron jobs and subagents: anywhere the web tools run.
 
@@ -55,7 +55,7 @@ hermes plugins install Adolanium/hermes-deepseek-web
 
 The installer asks for `DEEPSEEK_API_KEY` unless Hermes already has it.
 
-Hermes DeepSeek Web needs Hermes Agent 0.21.6 or later.
+Hermes DeepSeek Web needs Hermes Agent 1.1.0 or later.
 
 ### Choose it
 
@@ -92,10 +92,10 @@ HERMES_SOURCE=/path/to/hermes-agent bash scripts/test.sh
 Check the plugin the same way the catalog does:
 
 ```sh
-hermes plugins validate . --install-deps
+hermes plugins validate . --install-deps --require-sdk
 ```
 
-CI runs both on every push, against Hermes 0.21.6 and 0.22.2 on Python 3.11 and 3.13.
+CI runs both on every push, against Hermes 1.1.0 and 1.1.2.
 
 ## Privacy you can explain in one breath
 
@@ -111,8 +111,8 @@ Hermes web_search / web_extract  →  api.deepseek.com (DeepSeek)  →  the resu
 
 | Hermes Agent | Python | Status |
 | --- | --- | --- |
-| 0.22.2 | 3.11, 3.13, 3.14 | Tested in CI and by hand |
-| 0.21.6 (minimum) | 3.11, 3.13 | Tested in CI |
+| 1.1.2 | 3.14 | Tested in CI |
+| 1.1.0 (minimum) | 3.14 | Tested in CI |
 
 The plugin depends only on `httpx`, which Hermes already ships.
 
